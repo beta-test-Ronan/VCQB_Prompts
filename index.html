@@ -9,12 +9,16 @@
   :root {
     --bg: #0a0a0f;
     --panel: #12121a;
+    --block-bg: #1a1a28;
     --border: #1f1f2e;
+    --border-hover: #2f2f45;
     --text: #e4e4f0;
     --muted: #6b6b80;
     --accent: #7c5cff;
     --accent-glow: rgba(124, 92, 255, 0.25);
     --success: #22c55e;
+    --danger: #ef4444;
+    --warn: #f59e0b;
     --mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, monospace;
     --sans: 'Inter', -apple-system, system-ui, sans-serif;
   }
@@ -28,217 +32,345 @@
   }
   .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
 
-  /* Hero */
-  .hero {
-    padding: 100px 0 60px;
-    text-align: center;
-    position: relative;
-  }
+  /* ── LANDING (não muda) ── */
+  .hero { padding: 100px 0 60px; text-align: center; position: relative; }
   .hero::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 50%;
-    transform: translateX(-50%);
-    width: 600px; height: 600px;
+    content: ''; position: absolute; top: 0; left: 50%;
+    transform: translateX(-50%); width: 600px; height: 600px;
     background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
+    pointer-events: none; z-index: 0;
   }
   .hero > * { position: relative; z-index: 1; }
   .badge {
-    display: inline-block;
-    font-size: 11px;
-    background: var(--accent);
-    color: white;
-    padding: 4px 10px;
-    border-radius: 20px;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    margin-bottom: 24px;
+    display: inline-block; font-size: 11px; background: var(--accent); color: white;
+    padding: 4px 10px; border-radius: 20px; font-weight: 600;
+    letter-spacing: 0.5px; margin-bottom: 24px;
   }
   h1 {
-    font-size: clamp(36px, 6vw, 56px);
-    font-weight: 800;
-    letter-spacing: -1.5px;
-    line-height: 1.1;
-    margin-bottom: 20px;
+    font-size: clamp(36px, 6vw, 56px); font-weight: 800;
+    letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 20px;
   }
   h1 span { color: var(--accent); }
   .tagline {
-    font-size: 18px;
-    color: var(--muted);
-    max-width: 600px;
+    font-size: 18px; color: var(--muted); max-width: 600px;
     margin: 0 auto 40px;
   }
-  .cta {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 24px;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.15s;
-    font-family: inherit;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+    transition: all 0.15s; font-family: inherit;
+    border: none;
   }
-  .btn-primary {
-    background: var(--accent);
-    color: white;
-  }
-  .btn-primary:hover {
-    box-shadow: 0 0 24px var(--accent-glow);
-    transform: translateY(-1px);
-  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { box-shadow: 0 0 24px var(--accent-glow); transform: translateY(-1px); }
   .btn-secondary {
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: transparent; color: var(--text); border: 1px solid var(--border);
   }
   .btn-secondary:hover { border-color: var(--border-hover); }
 
-  /* Section */
   section { padding: 60px 0; }
-  h2 {
-    font-size: 26px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: -0.5px;
-  }
-  .section-desc {
-    color: var(--muted);
-    margin-bottom: 32px;
-    font-size: 15px;
-  }
+  h2 { font-size: 26px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .section-desc { color: var(--muted); margin-bottom: 32px; font-size: 15px; }
 
-  /* Problem cards */
   .problem-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
   }
   .problem-card {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 20px;
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px;
   }
   .problem-card h3 {
-    font-size: 13px;
-    color: var(--accent);
-    font-weight: 600;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 13px; color: var(--accent); font-weight: 600;
+    margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;
   }
-  .problem-card p {
-    font-size: 13px;
-    color: var(--muted);
-  }
+  .problem-card p { font-size: 13px; color: var(--muted); }
 
-  /* Syntax table */
   .syntax-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: var(--panel);
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1px solid var(--border);
+    width: 100%; border-collapse: collapse; background: var(--panel);
+    border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
     font-size: 13px;
   }
   .syntax-table th, .syntax-table td {
-    padding: 12px 16px;
-    text-align: left;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border);
   }
   .syntax-table tr:last-child td { border-bottom: none; }
   .syntax-table th {
-    background: var(--bg);
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--muted);
-    font-weight: 600;
+    background: var(--bg); font-size: 11px; text-transform: uppercase;
+    letter-spacing: 0.5px; color: var(--muted); font-weight: 600;
   }
-  .syntax-table code {
-    font-family: var(--mono);
-    color: var(--accent);
-    font-size: 12px;
-  }
+  .syntax-table code { font-family: var(--mono); color: var(--accent); font-size: 12px; }
   .syntax-table .syntax-cell {
-    font-family: var(--mono);
-    font-size: 11px;
-    color: var(--muted);
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
   }
 
-  /* Code block */
   .code-block {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px 24px;
-    font-family: var(--mono);
-    font-size: 12px;
-    line-height: 1.7;
-    overflow-x: auto;
-    white-space: pre;
-    color: var(--text);
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px 24px; font-family: var(--mono); font-size: 12px;
+    line-height: 1.7; overflow-x: auto; white-space: pre; color: var(--text);
   }
   .code-block .tag { color: var(--accent); font-weight: 600; }
-  .code-block .comment { color: var(--muted); font-style: italic; }
 
-  /* Proof stats */
   .stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px;
   }
   .stat {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 20px;
-    text-align: center;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+    padding: 20px; text-align: center;
   }
   .stat-num {
-    font-size: 32px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -1px;
-    line-height: 1;
-    margin-bottom: 6px;
+    font-size: 32px; font-weight: 800; color: var(--accent);
+    letter-spacing: -1px; line-height: 1; margin-bottom: 6px;
   }
   .stat-label {
-    font-size: 11px;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
   }
 
-  /* Footer */
   footer {
-    padding: 40px 0 60px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 13px;
-    border-top: 1px solid var(--border);
-    margin-top: 40px;
+    padding: 40px 0 60px; text-align: center; color: var(--muted);
+    font-size: 13px; border-top: 1px solid var(--border); margin-top: 40px;
   }
-  footer a {
-    color: var(--accent);
-    text-decoration: none;
-  }
+  footer a { color: var(--accent); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
 
   @media (max-width: 600px) {
     .hero { padding: 60px 0 40px; }
     section { padding: 40px 0; }
+  }
+
+  /* ═══════════════════════════════════════════════════════
+     MODAL BUILDER
+     ═══════════════════════════════════════════════════════ */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .modal-dialog {
+    width: 94vw;
+    max-width: 1400px;
+    height: 90vh;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: scale(0.96);
+    transition: transform 0.2s;
+  }
+  .modal-overlay.open .modal-dialog { transform: scale(1); }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    height: 56px;
+    gap: 14px;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .modal-title { display: flex; align-items: center; gap: 10px; }
+  .modal-title h2 { font-size: 15px; font-weight: 600; letter-spacing: 0.3px; }
+  .modal-badge {
+    font-size: 10px; background: var(--accent); color: white;
+    padding: 2px 7px; border-radius: 8px; font-weight: 600; letter-spacing: 0.5px;
+  }
+  .modal-mode {
+    display: flex; background: var(--bg); border: 1px solid var(--border);
+    border-radius: 7px; padding: 2px; margin-left: 8px;
+  }
+  .modal-mode button {
+    background: transparent; border: none; color: var(--muted);
+    padding: 5px 12px; border-radius: 5px; font-size: 11px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .modal-mode button.active { background: var(--accent); color: white; }
+  .modal-close {
+    margin-left: auto;
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    width: 32px; height: 32px; border-radius: 8px;
+    cursor: pointer; font-size: 18px; line-height: 1; font-family: inherit;
+    transition: all 0.15s;
+  }
+  .modal-close:hover { color: var(--text); border-color: var(--border-hover); }
+
+  .modal-body {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 220px 1fr 380px;
+    overflow: hidden;
+    min-height: 0;
+  }
+  .modal-palette, .modal-canvas, .modal-output {
+    display: flex; flex-direction: column; overflow: hidden; min-height: 0;
+  }
+  .modal-palette { border-right: 1px solid var(--border); }
+  .modal-canvas { border-right: 1px solid var(--border); }
+  .modal-panel-header {
+    padding: 12px 16px 8px;
+    font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted); font-weight: 600;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .modal-panel-body { flex: 1; overflow-y: auto; padding: 0 12px 12px; min-height: 0; }
+
+  .palette { display: flex; flex-direction: column; gap: 6px; }
+  .palette-item {
+    background: var(--block-bg); border: 1px solid var(--border);
+    border-radius: 7px; padding: 9px 11px;
+    cursor: grab; font-size: 12px; font-family: var(--mono);
+    color: var(--text); transition: all 0.15s; user-select: none;
+  }
+  .palette-item:hover {
+    border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-glow);
+  }
+  .palette-item:active { cursor: grabbing; }
+  .palette-item .tag { color: var(--accent); font-weight: 600; }
+  .palette-item .type {
+    display: inline-block; font-size: 9px; color: var(--muted);
+    background: var(--bg); padding: 1px 5px; border-radius: 3px;
+    margin-left: 6px; font-weight: 500; letter-spacing: 0.3px;
+  }
+  .palette-item .desc {
+    display: block; color: var(--muted); font-size: 10px;
+    margin-top: 3px; font-family: var(--sans);
+  }
+
+  .canvas-empty {
+    border: 2px dashed var(--border); border-radius: 10px;
+    padding: 50px 20px; text-align: center; color: var(--muted);
+    font-size: 12px; transition: all 0.15s; margin-top: 8px;
+  }
+  .canvas-empty.drag-over {
+    border-color: var(--accent); background: rgba(124, 92, 255, 0.05); color: var(--text);
+  }
+  .blocks-container { display: flex; flex-direction: column; gap: 8px; }
+
+  .block {
+    background: var(--block-bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 12px;
+    transition: border-color 0.15s, opacity 0.15s; cursor: grab;
+  }
+  .block:hover { border-color: var(--border-hover); }
+  .block.dragging { opacity: 0.35; }
+  .block.drag-over-top { border-top: 2px solid var(--accent); }
+  .block.drag-over-bottom { border-bottom: 2px solid var(--accent); }
+  .block-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 7px;
+  }
+  .block-tag {
+    font-family: var(--mono); font-size: 11px; color: var(--accent);
+    font-weight: 600; letter-spacing: 0.3px;
+  }
+  .block-syntax {
+    font-family: var(--mono); font-size: 9px; color: var(--muted);
+    background: var(--bg); padding: 1px 6px; border-radius: 3px;
+    margin-left: 6px; text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .block-actions { display: flex; gap: 2px; }
+  .block-actions button {
+    background: none; border: none; color: var(--muted); cursor: pointer;
+    padding: 3px 6px; border-radius: 4px; font-size: 13px; line-height: 1;
+    font-family: inherit; transition: all 0.15s;
+  }
+  .block-actions button:hover { background: #252538; color: var(--text); }
+  .block-actions button.del:hover { color: var(--danger); }
+  .block textarea {
+    width: 100%; background: var(--bg); border: 1px solid var(--border);
+    color: var(--text); border-radius: 5px; padding: 8px 10px;
+    font-family: var(--mono); font-size: 11px; line-height: 1.55;
+    resize: vertical; min-height: 38px; outline: none;
+    transition: border-color 0.15s; cursor: text;
+  }
+  .block textarea:focus { border-color: var(--accent); }
+  .block textarea.code-area { min-height: 140px; max-height: 400px; }
+
+  .output-area {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.65;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-y: auto;
+    margin: 0 12px 12px;
+    min-height: 0;
+  }
+  .output-area .tag-out { color: var(--accent); font-weight: 600; }
+  .output-area .empty { color: var(--muted); font-style: italic; }
+
+  .modal-footer {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    flex-shrink: 0;
+    flex-wrap: wrap;
+  }
+  .footer-spacer { flex: 1; }
+  .footer-btn {
+    background: transparent; border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 14px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .footer-btn:hover { color: var(--text); border-color: var(--border-hover); }
+  .footer-btn.danger:hover { color: var(--danger); border-color: var(--danger); }
+  .footer-btn-primary {
+    background: var(--accent); border-color: var(--accent); color: white;
+  }
+  .footer-btn-primary:hover {
+    box-shadow: 0 0 16px var(--accent-glow);
+    color: white;
+    transform: translateY(-1px);
+  }
+  .footer-btn.copied {
+    background: var(--success); border-color: var(--success); color: white;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+  /* mobile */
+  @media (max-width: 1000px) {
+    .modal-body {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto auto;
+      overflow-y: auto;
+    }
+    .modal-palette, .modal-canvas, .modal-output {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      max-height: 40vh;
+    }
+    .modal-dialog { height: 95vh; }
   }
 </style>
 </head>
@@ -255,17 +387,15 @@
       Força intenção, validação e limites a estarem explícitos — antes do LLM executar.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="builder/vcqb-builder.html">Abrir builder →</a>
-      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/PCQB-prompt">Ver no GitHub</a>
+      <button class="btn btn-primary open-builder">Abrir builder →</button>
+      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/VCQB_Prompts" target="_blank" rel="noopener">Ver no GitHub</a>
     </div>
   </div>
 
   <!-- PROBLEM -->
   <section>
     <h2>O que VCQB previne</h2>
-    <p class="section-desc">
-      4 falhas documentadas em testes contra LLMs puros. Cada uma resolvida por uma tag.
-    </p>
+    <p class="section-desc">4 falhas documentadas em testes contra LLMs puros. Cada uma resolvida por uma tag.</p>
     <div class="problem-grid">
       <div class="problem-card">
         <h3>Alucinação de agrupamento</h3>
@@ -292,43 +422,15 @@
     <p class="section-desc">6 tags. Flat. Sem aninhamento. Sem schema.</p>
     <table class="syntax-table">
       <thead>
-        <tr>
-          <th>Tag</th>
-          <th>Função</th>
-          <th>Sintaxe</th>
-        </tr>
+        <tr><th>Tag</th><th>Função</th><th>Sintaxe</th></tr>
       </thead>
       <tbody>
-        <tr>
-          <td><code>[parametro]</code></td>
-          <td>O QUÊ fazer</td>
-          <td class="syntax-cell">[parametro]: agrupe os dados</td>
-        </tr>
-        <tr>
-          <td><code>[bank]</code></td>
-          <td>INPUT — dados ou @arquivo</td>
-          <td class="syntax-cell">[bank]{ ...json... }</td>
-        </tr>
-        <tr>
-          <td><code>&lt;vibe&gt;</code></td>
-          <td>TOM + direção</td>
-          <td class="syntax-cell">&lt;vibe&gt;seja direto&lt;/vibe&gt;</td>
-        </tr>
-        <tr>
-          <td><code>[code]</code></td>
-          <td>OUTPUT esperado</td>
-          <td class="syntax-cell">[code]: tabela + conciliação</td>
-        </tr>
-        <tr>
-          <td><code>[validar]</code></td>
-          <td>CHECKS</td>
-          <td class="syntax-cell">[validar]: status, saldo total</td>
-        </tr>
-        <tr>
-          <td><code>[negativos]</code></td>
-          <td>LIMITES (um por linha)</td>
-          <td class="syntax-cell">[negativos]:<br>&nbsp;&nbsp;- não usar dimensão degenerada</td>
-        </tr>
+        <tr><td><code>[parametro]</code></td><td>O QUÊ fazer</td><td class="syntax-cell">[parametro]: agrupe os dados</td></tr>
+        <tr><td><code>[bank]</code></td><td>INPUT — dados ou @arquivo</td><td class="syntax-cell">[bank]{ ...json... }</td></tr>
+        <tr><td><code>&lt;vibe&gt;</code></td><td>TOM + direção</td><td class="syntax-cell">&lt;vibe&gt;seja direto&lt;/vibe&gt;</td></tr>
+        <tr><td><code>[code]</code></td><td>OUTPUT esperado</td><td class="syntax-cell">[code]: tabela + conciliação</td></tr>
+        <tr><td><code>[validar]</code></td><td>CHECKS</td><td class="syntax-cell">[validar]: status, saldo total</td></tr>
+        <tr><td><code>[negativos]</code></td><td>LIMITES (um por linha)</td><td class="syntax-cell">[negativos]:<br>&nbsp;&nbsp;- não usar dimensão degenerada</td></tr>
       </tbody>
     </table>
   </section>
@@ -359,42 +461,664 @@
     <h2>Evidência</h2>
     <p class="section-desc">Resultados dos testes documentados no repositório.</p>
     <div class="stats">
-      <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">LLMs testadas</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">4</div>
-        <div class="stat-label">Falhas prevenidas</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">6</div>
-        <div class="stat-label">Tags na spec</div>
-      </div>
-      <div class="stat">
-        <div class="stat-num">0</div>
-        <div class="stat-label">Dependências</div>
-      </div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">LLMs testadas</div></div>
+      <div class="stat"><div class="stat-num">4</div><div class="stat-label">Falhas prevenidas</div></div>
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Tags na spec</div></div>
+      <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dependências</div></div>
     </div>
   </section>
 
   <!-- CTA FINAL -->
   <section style="text-align: center;">
-    <h2>Pronto pra usar?</h2>
+    <h2>Crie seu VCQB agora</h2>
     <p class="section-desc" style="margin-bottom: 24px;">
-      O builder é single-file HTML. Abre no navegador. Zero instalação.
+      Monte a estrutura, edite, e baixe o arquivo <code style="color:var(--accent);font-family:var(--mono)">.vcqb</code> pronto pra usar.
     </p>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/beta-test-Ronan/VCQB_Prompts/blob/main/VCQB.html">Abrir builder →</a>
-      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/PCQB-prompt">Ver repositório</a>
+      <button class="btn btn-primary open-builder">Abrir builder →</button>
+      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/VCQB_Prompts" target="_blank" rel="noopener">Ver repositório</a>
     </div>
   </section>
 
   <footer>
-    VCQB · <a href="https://github.com/beta-test-Ronan/PCQB-prompt">beta-test-Ronan</a> · MIT
+    VCQB · <a href="https://github.com/beta-test-Ronan/VCQB_Prompts">beta-test-Ronan</a> · MIT
   </footer>
 
 </div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL BUILDER
+     ═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="builderModal">
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="builderTitle">
+    <header class="modal-header">
+      <div class="modal-title">
+        <span class="modal-badge">v1.1</span>
+        <h2 id="builderTitle">VCQB Builder</h2>
+      </div>
+      <div class="modal-mode" id="modeToggle">
+        <button data-mode="lite">Lite</button>
+        <button data-mode="full" class="active">Full</button>
+      </div>
+      <button class="modal-close" id="closeBuilder" aria-label="Fechar">×</button>
+    </header>
+
+    <div class="modal-body">
+      <aside class="modal-palette">
+        <div class="modal-panel-header"><span>Blocos</span></div>
+        <div class="modal-panel-body">
+          <div class="palette" id="palette"></div>
+        </div>
+      </aside>
+
+      <main class="modal-canvas">
+        <div class="modal-panel-header">
+          <span>Sua estrutura</span>
+          <span id="blockCount" style="font-size:10px;color:var(--muted)"></span>
+        </div>
+        <div class="modal-panel-body" id="canvasBody">
+          <div class="blocks-container" id="blocksContainer"></div>
+          <div class="canvas-empty" id="canvasEmpty">
+            Arraste blocos da esquerda<br>ou clique para adicionar
+          </div>
+        </div>
+      </main>
+
+      <aside class="modal-output">
+        <div class="modal-panel-header"><span>Saída .vcqb</span></div>
+        <div class="output-area" id="output"><span class="empty">A estrutura aparece aqui...</span></div>
+      </aside>
+    </div>
+
+    <footer class="modal-footer">
+      <button class="footer-btn" id="loadExampleBtn">exemplo</button>
+      <button class="footer-btn" id="importBtn">importar .vcqb</button>
+      <div class="footer-spacer"></div>
+      <button class="footer-btn danger" id="clearBtn">limpar</button>
+      <button class="footer-btn" id="copyBtn">copiar</button>
+      <button class="footer-btn footer-btn-primary" id="downloadBtn">baixar .vcqb ↓</button>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // ═══════════════════════════════════════════════════════
+  // CONFIG
+  // ═══════════════════════════════════════════════════════
+  const PALETTE = [
+    { tag: '[parametro]', syntax: 'coloned',
+      desc: 'O QUE fazer',
+      placeholder: 'agrupe todos os dados importantes e mostre organizado' },
+    { tag: '[bank]', syntax: 'braced',
+      desc: 'INPUT — dados inline ou @arquivo',
+      placeholder: 'cole JSON, texto, ou @bd.txt' },
+    { tag: '<vibe>', syntax: 'paired',
+      desc: 'TOM + objetivo',
+      placeholder: 'quero você analise os grupos, seja direto e objetivo' },
+    { tag: '[code]', syntax: 'coloned',
+      desc: 'OUTPUT esperado',
+      placeholder: 'tabela; concordancia local com bank=bd.txt' },
+    { tag: '[validar]', syntax: 'coloned',
+      desc: 'CHECKS (vírgula ou linha)',
+      placeholder: 'status, saldo total, lucro de produção' },
+    { tag: '[negativos]', syntax: 'listed',
+      desc: 'LIMITES (um por linha)',
+      placeholder: 'não usar dimensão degenerada\nnão gerar código decorativo' },
+  ];
+  const TAG_BY_VALUE = Object.fromEntries(PALETTE.map(p => [p.tag, p]));
+
+  // ═══════════════════════════════════════════════════════
+  // STATE
+  // ═══════════════════════════════════════════════════════
+  let blocks = [];
+  let currentMode = 'full';
+  let dragBlockId = null;
+  let dragFromPalette = null;
+
+  // ═══════════════════════════════════════════════════════
+  // DOM
+  // ═══════════════════════════════════════════════════════
+  const modal = document.getElementById('builderModal');
+  const closeBtn = document.getElementById('closeBuilder');
+  const paletteEl = document.getElementById('palette');
+  const container = document.getElementById('blocksContainer');
+  const canvasEmpty = document.getElementById('canvasEmpty');
+  const canvasBody = document.getElementById('canvasBody');
+  const outputEl = document.getElementById('output');
+  const copyBtn = document.getElementById('copyBtn');
+  const clearBtn = document.getElementById('clearBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const importBtn = document.getElementById('importBtn');
+  const blockCount = document.getElementById('blockCount');
+  const modeToggle = document.getElementById('modeToggle');
+  const loadExampleBtn = document.getElementById('loadExampleBtn');
+
+  // ═══════════════════════════════════════════════════════
+  // PERSISTENCE
+  // ═══════════════════════════════════════════════════════
+  const STORAGE_KEY = 'vcqb-blocks-v1-2';
+  const MODE_KEY = 'vcqb-mode-v1-2';
+
+  function save() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(blocks));
+      localStorage.setItem(MODE_KEY, currentMode);
+    } catch (e) {}
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const data = JSON.parse(raw);
+        if (Array.isArray(data)) blocks = data.filter(b => b && b.tag);
+      }
+      const mode = localStorage.getItem(MODE_KEY);
+      if (mode === 'lite' || mode === 'full') currentMode = mode;
+    } catch (e) {}
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // HELPERS
+  // ═══════════════════════════════════════════════════════
+  function uid() {
+    return 'b_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, c => ({
+      '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+    }[c]));
+  }
+  function tryFormatJSON(raw) {
+    const trimmed = raw.trim();
+    if (!trimmed) return raw;
+    if (!/^[\[{"]/.test(trimmed) && !/^(null|true|false|-?\d)/.test(trimmed)) return raw;
+    try { return JSON.stringify(JSON.parse(trimmed), null, 2); }
+    catch (e) { return raw; }
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // OUTPUT FORMATTING
+  // ═══════════════════════════════════════════════════════
+  function formatBlock(block, mode) {
+    const cfg = TAG_BY_VALUE[block.tag] || { syntax: 'coloned' };
+    const syntax = cfg.syntax;
+    const v = (block.value || '').trim();
+
+    if (mode === 'lite') {
+      if (block.tag === '[bank]') return `${block.tag}: ${v || '@bd.txt'}`;
+      if (syntax === 'paired') return `${block.tag}: ${v}`;
+      if (syntax === 'listed') {
+        if (!v) return `${block.tag}:`;
+        const items = v.split('\n').map(l => l.trim()).filter(Boolean)
+          .map(l => l.startsWith('-') ? l : `- ${l}`);
+        return `${block.tag}:\n${items.map(l => '  ' + l).join('\n')}`;
+      }
+      return v ? `${block.tag}: ${v}` : `${block.tag}:`;
+    }
+
+    if (syntax === 'paired') {
+      const tagName = block.tag.slice(1, -1);
+      return `<${tagName}>${v}</${tagName}>`;
+    }
+    if (syntax === 'braced') {
+      if (!v) return `${block.tag}{ }`;
+      const indented = v.split('\n').map(l => '  ' + l).join('\n');
+      return `${block.tag}{\n${indented}\n}`;
+    }
+    if (syntax === 'listed') {
+      if (!v) return `${block.tag}:`;
+      const items = v.split('\n').map(l => l.trim()).filter(Boolean)
+        .map(l => l.startsWith('-') ? l : `- ${l}`);
+      return `${block.tag}:\n${items.map(l => '  ' + l).join('\n')}`;
+    }
+    return v ? `${block.tag}: ${v}` : `${block.tag}:`;
+  }
+
+  function buildOutputText() {
+    return blocks.map(b => formatBlock(b, currentMode)).join('\n\n');
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // PARSER (.vcqb → blocks)
+  // ═══════════════════════════════════════════════════════
+  function parseVcqb(text) {
+    const result = [];
+    const trimmed = text.trim();
+    if (!trimmed) return result;
+
+    const tagRegex = /(\[parametro\]|\[bank\]|\[code\]|\[validar\]|\[negativos\]|<vibe>)/g;
+    const matches = [];
+    let m;
+    while ((m = tagRegex.exec(trimmed)) !== null) {
+      matches.push({ tag: m[1], index: m.index });
+    }
+    if (matches.length === 0) return result;
+
+    for (let i = 0; i < matches.length; i++) {
+      const cur = matches[i];
+      const next = matches[i + 1];
+      const start = cur.index;
+      const end = next ? next.index : trimmed.length;
+      const section = trimmed.slice(start, end);
+      const tag = cur.tag;
+      let value = '';
+
+      if (tag === '<vibe>') {
+        const mm = section.match(/<vibe>([\s\S]*?)<\/vibe>/);
+        value = mm ? mm[1].trim() : '';
+      } else if (tag === '[bank]') {
+        const open = section.indexOf('{');
+        if (open >= 0) {
+          let depth = 1, j = open + 1;
+          while (j < section.length && depth > 0) {
+            if (section[j] === '{') depth++;
+            else if (section[j] === '}') depth--;
+            j++;
+          }
+          const content = section.slice(open + 1, j - 1);
+          value = content.replace(/^\n/, '').replace(/\n\s*$/, '')
+            .split('\n').map(l => l.startsWith('  ') ? l.slice(2) : l).join('\n');
+        }
+      } else if (tag === '[negativos]') {
+        const rest = section.replace(/^\[negativos\]:/, '');
+        value = rest.split('\n').map(l => l.replace(/^\s*-\s*/, '').trim())
+          .filter(Boolean).join('\n');
+      } else {
+        const escaped = tag.replace(/[\[\]]/g, '\\$&');
+        const re = new RegExp('^' + escaped + ':\\s*([^\\n]*)');
+        const mm = section.match(re);
+        value = mm ? mm[1].trim() : '';
+      }
+
+      result.push({ id: uid(), tag, value });
+    }
+    return result;
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // RENDER: PALETTE
+  // ═══════════════════════════════════════════════════════
+  function renderPalette() {
+    paletteEl.innerHTML = '';
+    PALETTE.forEach(item => {
+      const el = document.createElement('div');
+      el.className = 'palette-item';
+      el.draggable = true;
+      el.dataset.tag = item.tag;
+      el.innerHTML = `
+        <span class="tag">${esc(item.tag)}</span>
+        <span class="type">${esc(item.syntax)}</span>
+        <span class="desc">${esc(item.desc)}</span>
+      `;
+      let dragged = false;
+      el.addEventListener('dragstart', e => {
+        dragged = true;
+        dragFromPalette = item.tag;
+        e.dataTransfer.effectAllowed = 'copy';
+        try { e.dataTransfer.setData('text/plain', item.tag); } catch (err) {}
+      });
+      el.addEventListener('dragend', () => {
+        setTimeout(() => { dragged = false; }, 50);
+        dragFromPalette = null;
+      });
+      el.addEventListener('click', () => {
+        if (dragged) return;
+        addBlock(item.tag);
+      });
+      paletteEl.appendChild(el);
+    });
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // ACTIONS
+  // ═══════════════════════════════════════════════════════
+  function addBlock(tag, value = '') {
+    const unique = ['[parametro]', '[bank]', '<vibe>', '[code]', '[validar]'];
+    if (unique.includes(tag) && blocks.some(b => b.tag === tag)) {
+      const existing = blocks.find(b => b.tag === tag);
+      const el = container.querySelector(`[data-id="${existing.id}"] textarea`);
+      if (el) { el.focus(); el.select(); }
+      return;
+    }
+    blocks.push({ id: uid(), tag, value });
+    render();
+    setTimeout(() => {
+      const last = blocks[blocks.length - 1];
+      const el = container.querySelector(`[data-id="${last.id}"] textarea`);
+      if (el) el.focus();
+    }, 30);
+  }
+
+  function removeBlock(id) { blocks = blocks.filter(b => b.id !== id); render(); }
+
+  function updateBlockValue(id, value) {
+    const b = blocks.find(x => x.id === id);
+    if (b) { b.value = value; renderOutput(); save(); }
+  }
+
+  function moveBlock(id, dir) {
+    const i = blocks.findIndex(b => b.id === id);
+    if (i < 0) return;
+    const j = i + dir;
+    if (j < 0 || j >= blocks.length) return;
+    [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+    render();
+  }
+
+  function reorderBlock(fromId, toId, before) {
+    if (fromId === toId) return;
+    const fromIdx = blocks.findIndex(b => b.id === fromId);
+    if (fromIdx < 0 || blocks.findIndex(b => b.id === toId) < 0) return;
+    const [moved] = blocks.splice(fromIdx, 1);
+    const insertAt = before
+      ? blocks.findIndex(b => b.id === toId)
+      : blocks.findIndex(b => b.id === toId) + 1;
+    blocks.splice(insertAt < 0 ? blocks.length : insertAt, 0, moved);
+    render();
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // RENDER: BLOCK
+  // ═══════════════════════════════════════════════════════
+  function renderBlock(block) {
+    const cfg = TAG_BY_VALUE[block.tag] || { placeholder: '', syntax: 'coloned' };
+    const div = document.createElement('div');
+    div.className = 'block';
+    div.dataset.id = block.id;
+    div.draggable = true;
+
+    div.innerHTML = `
+      <div class="block-header">
+        <div>
+          <span class="block-tag">${esc(block.tag)}</span>
+          <span class="block-syntax">${esc(cfg.syntax || 'coloned')}</span>
+        </div>
+        <div class="block-actions">
+          <button data-act="up" title="Mover para cima">↑</button>
+          <button data-act="down" title="Mover para baixo">↓</button>
+          <button data-act="del" class="del" title="Remover">×</button>
+        </div>
+      </div>
+      <textarea placeholder="${esc(cfg.placeholder || '')}"></textarea>
+    `;
+
+    const ta = div.querySelector('textarea');
+    ta.value = block.value || '';
+    if (cfg.syntax === 'braced') ta.classList.add('code-area');
+
+    ta.addEventListener('input', () => updateBlockValue(block.id, ta.value));
+
+    if (block.tag === '[bank]') {
+      ta.addEventListener('blur', () => {
+        const current = ta.value.trim();
+        if (!current || current.startsWith('@')) return;
+        const formatted = tryFormatJSON(current);
+        if (formatted !== current) {
+          ta.value = formatted;
+          updateBlockValue(block.id, formatted);
+        }
+      });
+    }
+
+    div.querySelectorAll('button[data-act]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const act = btn.dataset.act;
+        if (act === 'up') moveBlock(block.id, -1);
+        else if (act === 'down') moveBlock(block.id, 1);
+        else if (act === 'del') removeBlock(block.id);
+      });
+    });
+
+    div.addEventListener('dragstart', e => {
+      if (e.target.tagName === 'TEXTAREA') { e.preventDefault(); return; }
+      dragBlockId = block.id;
+      e.dataTransfer.effectAllowed = 'move';
+      try { e.dataTransfer.setData('text/plain', 'block'); } catch (err) {}
+      setTimeout(() => div.classList.add('dragging'), 0);
+    });
+    div.addEventListener('dragend', () => {
+      div.classList.remove('dragging');
+      dragBlockId = null;
+      document.querySelectorAll('.block').forEach(el => {
+        el.classList.remove('drag-over-top', 'drag-over-bottom');
+      });
+    });
+
+    div.addEventListener('dragover', e => {
+      if (dragBlockId && dragBlockId !== block.id) {
+        e.preventDefault(); e.stopPropagation();
+        const rect = div.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < rect.height / 2;
+        div.classList.toggle('drag-over-top', before);
+        div.classList.toggle('drag-over-bottom', !before);
+      }
+    });
+    div.addEventListener('dragleave', e => {
+      if (!div.contains(e.relatedTarget)) {
+        div.classList.remove('drag-over-top', 'drag-over-bottom');
+      }
+    });
+    div.addEventListener('drop', e => {
+      if (dragBlockId && dragBlockId !== block.id) {
+        e.preventDefault(); e.stopPropagation();
+        const rect = div.getBoundingClientRect();
+        const before = (e.clientY - rect.top) < rect.height / 2;
+        reorderBlock(dragBlockId, block.id, before);
+      }
+      div.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+
+    return div;
+  }
+
+  function render() {
+    container.innerHTML = '';
+    if (blocks.length === 0) {
+      canvasEmpty.style.display = '';
+      blockCount.textContent = '';
+    } else {
+      canvasEmpty.style.display = 'none';
+      blockCount.textContent = `${blocks.length} bloco${blocks.length > 1 ? 's' : ''}`;
+      blocks.forEach(b => container.appendChild(renderBlock(b)));
+    }
+    renderOutput();
+    save();
+  }
+
+  function renderOutput() {
+    if (blocks.length === 0) {
+      outputEl.innerHTML = '<span class="empty">A estrutura aparece aqui...</span>';
+      return;
+    }
+    const html = blocks.map(b => {
+      const text = formatBlock(b, currentMode);
+      return text.replace(/^(\[|<)([a-zA-Z_]+)(\]|>)/,
+        (m, open, name, close) =>
+          `<span class="tag-out">${esc(open + name + close)}</span>`);
+    }).join('\n\n');
+    outputEl.innerHTML = html;
+  }
+
+  // ═══════════════════════════════════════════════════════
+  // MODAL OPEN/CLOSE
+  // ═══════════════════════════════════════════════════════
+  function openModal() {
+    modal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      const first = container.querySelector('textarea');
+      if (first) first.focus();
+    }, 100);
+  }
+  function closeModal() {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.open-builder').forEach(btn => {
+    btn.addEventListener('click', openModal);
+  });
+  closeBtn.addEventListener('click', closeModal);
+  modal.addEventListener('click', e => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // DROP EM CANVAS VAZIO
+  // ═══════════════════════════════════════════════════════
+  canvasBody.addEventListener('dragover', e => {
+    if (dragFromPalette) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'copy';
+      if (blocks.length === 0) canvasEmpty.classList.add('drag-over');
+    }
+  });
+  canvasBody.addEventListener('dragleave', e => {
+    if (!canvasBody.contains(e.relatedTarget)) canvasEmpty.classList.remove('drag-over');
+  });
+  canvasBody.addEventListener('drop', e => {
+    canvasEmpty.classList.remove('drag-over');
+    if (dragFromPalette) {
+      e.preventDefault();
+      addBlock(dragFromPalette);
+      dragFromPalette = null;
+    }
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // MODE TOGGLE
+  // ═══════════════════════════════════════════════════════
+  modeToggle.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-mode]');
+    if (!btn) return;
+    currentMode = btn.dataset.mode;
+    modeToggle.querySelectorAll('button').forEach(b => {
+      b.classList.toggle('active', b.dataset.mode === currentMode);
+    });
+    render();
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // EXAMPLE
+  // ═══════════════════════════════════════════════════════
+  const EXAMPLE_DATA = {
+    blocks: [
+      { tag: '[parametro]',
+        value: 'agrupe todos os dados importantes e mostre organizado' },
+      { tag: '[bank]',
+        value: '[\n  {\n    "id_pedido": "PED-9041",\n    "cliente": "Mariana Costa",\n    "status": "Entregue",\n    "transportadora": "Loggi Express",\n    "peso_kg": 1.2,\n    "valor_frete": 18.50\n  },\n  {\n    "id_pedido": "PED-9042",\n    "cliente": "Carlos Eduardo Silva",\n    "status": "Em trânsito",\n    "transportadora": "Jadlog",\n    "peso_kg": 4.8,\n    "valor_frete": 32.90\n  }\n]' },
+      { tag: '<vibe>',
+        value: 'quero você analise os grupos seja direto e objetivo' },
+      { tag: '[code]',
+        value: 'tabela; concordancia local com bank=bd.txt' },
+      { tag: '[validar]',
+        value: 'status, saldo total, lucro de produção' },
+      { tag: '[negativos]',
+        value: 'não usar dimensão degenerada como agrupamento principal\nnão gerar código decorativo (pypandoc md→md)\nnão apresentar validação conceitual como validação real' },
+    ],
+  };
+
+  loadExampleBtn.addEventListener('click', () => {
+    if (blocks.length > 0 && !confirm('Substituir a estrutura atual pelo exemplo?')) return;
+    blocks = EXAMPLE_DATA.blocks.map(b => ({ id: uid(), tag: b.tag, value: b.value }));
+    render();
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // COPY
+  // ═══════════════════════════════════════════════════════
+  copyBtn.addEventListener('click', async () => {
+    const text = buildOutputText();
+    if (!text.trim()) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = '✓ copiado';
+      copyBtn.classList.add('copied');
+      setTimeout(() => {
+        copyBtn.textContent = 'copiar';
+        copyBtn.classList.remove('copied');
+      }, 1400);
+    } catch (err) {
+      copyBtn.textContent = 'erro';
+      setTimeout(() => copyBtn.textContent = 'copiar', 1400);
+    }
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // DOWNLOAD .vcqb
+  // ═══════════════════════════════════════════════════════
+  downloadBtn.addEventListener('click', () => {
+    const content = buildOutputText();
+    if (!content.trim()) {
+      alert('Adicione pelo menos um bloco antes de baixar.');
+      return;
+    }
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'query.vcqb';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    downloadBtn.textContent = '✓ baixado';
+    setTimeout(() => downloadBtn.textContent = 'baixar .vcqb ↓', 1400);
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // IMPORT .vcqb
+  // ═══════════════════════════════════════════════════════
+  importBtn.addEventListener('click', () => {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.vcqb,.txt,.md,.prompt';
+    input.onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const text = ev.target.result;
+        const parsed = parseVcqb(text);
+        if (parsed.length === 0) {
+          alert('Não consegui identificar tags VCQB no arquivo. Verifique se tem [parametro], [bank], <vibe>, etc.');
+          return;
+        }
+        if (blocks.length > 0 && !confirm(`Importar ${parsed.length} blocos do arquivo e substituir os ${blocks.length} atuais?`)) return;
+        blocks = parsed;
+        render();
+        importBtn.textContent = '✓ importado';
+        setTimeout(() => importBtn.textContent = 'importar .vcqb', 1400);
+      };
+      reader.readAsText(file);
+    };
+    input.click();
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // CLEAR
+  // ═══════════════════════════════════════════════════════
+  clearBtn.addEventListener('click', () => {
+    if (blocks.length === 0) return;
+    if (!confirm('Limpar toda a estrutura?')) return;
+    blocks = [];
+    render();
+  });
+
+  // ═══════════════════════════════════════════════════════
+  // INIT
+  // ═══════════════════════════════════════════════════════
+  renderPalette();
+  load();
+  modeToggle.querySelectorAll('button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === currentMode);
+  });
+  render();
+</script>
 
 </body>
 </html>
