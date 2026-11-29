@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VCQB — Vibe Code Query Bank</title>
+<meta name="description" content="Estruture prompts de vibe coding em 6 tags. Testado contra 4 LLMs.">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --panel: #12121a;
+    --border: #1f1f2e;
+    --text: #e4e4f0;
+    --muted: #6b6b80;
+    --accent: #7c5cff;
+    --accent-glow: rgba(124, 92, 255, 0.25);
+    --success: #22c55e;
+    --mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Menlo, monospace;
+    --sans: 'Inter', -apple-system, system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 60px;
+    text-align: center;
+    position: relative;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .hero > * { position: relative; z-index: 1; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    background: var(--accent);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  h1 span { color: var(--accent); }
+  .tagline {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .cta {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 24px var(--accent-glow);
+    transform: translateY(-1px);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--border-hover); }
+
+  /* Section */
+  section { padding: 60px 0; }
+  h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .section-desc {
+    color: var(--muted);
+    margin-bottom: 32px;
+    font-size: 15px;
+  }
+
+  /* Problem cards */
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  .problem-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+  }
+  .problem-card h3 {
+    font-size: 13px;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .problem-card p {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Syntax table */
+  .syntax-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--panel);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .syntax-table th, .syntax-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .syntax-table tr:last-child td { border-bottom: none; }
+  .syntax-table th {
+    background: var(--bg);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .syntax-table code {
+    font-family: var(--mono);
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .syntax-table .syntax-cell {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  /* Code block */
+  .code-block {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--text);
+  }
+  .code-block .tag { color: var(--accent); font-weight: 600; }
+  .code-block .comment { color: var(--muted); font-style: italic; }
+
+  /* Proof stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -1px;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Footer */
+  footer {
+    padding: 40px 0 60px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 60px 0 40px; }
+    section { padding: 40px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="badge">v1.1 · testado contra 4 LLMs</div>
+    <h1>Estruture prompts.<br>Não improvise.<br><span>VCQB.</span></h1>
+    <p class="tagline">
+      6 tags para vibe coding verificável.
+      Força intenção, validação e limites a estarem explícitos — antes do LLM executar.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="builder/vcqb-builder.html">Abrir builder →</a>
+      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/PCQB-prompt">Ver no GitHub</a>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section>
+    <h2>O que VCQB previne</h2>
+    <p class="section-desc">
+      4 falhas documentadas em testes contra LLMs puros. Cada uma resolvida por uma tag.
+    </p>
+    <div class="problem-grid">
+      <div class="problem-card">
+        <h3>Alucinação de agrupamento</h3>
+        <p>Modelo inventa dimensão que não existe. <code>[bank]@</code> força leitura real dos dados.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Dimensão degenerada</h3>
+        <p>Agrupa por coluna com N grupos de 1. <code>[negativos]</code> proíbe como agrupamento principal.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Teatro técnico</h3>
+        <p>Gera código decorativo, "validação conceitual" sem validar. <code>[validar]</code> exige evidência.</p>
+      </div>
+      <div class="problem-card">
+        <h3>Scope creep</h3>
+        <p>Cria seções sobre métricas ausentes. <code>[negativos]</code> força pré-check de validabilidade.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SYNTAX -->
+  <section>
+    <h2>A sintaxe</h2>
+    <p class="section-desc">6 tags. Flat. Sem aninhamento. Sem schema.</p>
+    <table class="syntax-table">
+      <thead>
+        <tr>
+          <th>Tag</th>
+          <th>Função</th>
+          <th>Sintaxe</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>[parametro]</code></td>
+          <td>O QUÊ fazer</td>
+          <td class="syntax-cell">[parametro]: agrupe os dados</td>
+        </tr>
+        <tr>
+          <td><code>[bank]</code></td>
+          <td>INPUT — dados ou @arquivo</td>
+          <td class="syntax-cell">[bank]{ ...json... }</td>
+        </tr>
+        <tr>
+          <td><code>&lt;vibe&gt;</code></td>
+          <td>TOM + direção</td>
+          <td class="syntax-cell">&lt;vibe&gt;seja direto&lt;/vibe&gt;</td>
+        </tr>
+        <tr>
+          <td><code>[code]</code></td>
+          <td>OUTPUT esperado</td>
+          <td class="syntax-cell">[code]: tabela + conciliação</td>
+        </tr>
+        <tr>
+          <td><code>[validar]</code></td>
+          <td>CHECKS</td>
+          <td class="syntax-cell">[validar]: status, saldo total</td>
+        </tr>
+        <tr>
+          <td><code>[negativos]</code></td>
+          <td>LIMITES (um por linha)</td>
+          <td class="syntax-cell">[negativos]:<br>&nbsp;&nbsp;- não usar dimensão degenerada</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- EXAMPLE -->
+  <section>
+    <h2>Exemplo</h2>
+    <p class="section-desc">Agrupamento de 6 pedidos de logística com validação multi-campo.</p>
+    <div class="code-block"><span class="tag">[parametro]</span>: agrupe todos os dados importantes e mostre organizado
+<span class="tag">[bank]</span>{
+  [
+    { "id_pedido": "PED-9041", "status": "Entregue", "transportadora": "Loggi Express", "valor_frete": 18.50 },
+    { "id_pedido": "PED-9042", "status": "Em trânsito", "transportadora": "Jadlog", "valor_frete": 32.90 }
+  ]
+}
+<span class="tag">&lt;vibe&gt;</span>quero você analise os grupos seja direto e objetivo<span class="tag">&lt;/vibe&gt;</span>
+<span class="tag">[code]</span>: tabela; concordancia local com bank=bd.txt
+<span class="tag">[validar]</span>: status, saldo total, lucro de produção
+<span class="tag">[negativos]</span>:
+  - se validar X e X não tiver campo no bank → avisar antes, não prosseguir
+  - não usar dimensão degenerada como agrupamento principal
+  - não apresentar "validação conceitual" como validação real
+  - não gerar código decorativo (pypandoc md→md)</div>
+  </section>
+
+  <!-- PROOF -->
+  <section>
+    <h2>Evidência</h2>
+    <p class="section-desc">Resultados dos testes documentados no repositório.</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">LLMs testadas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Falhas prevenidas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">6</div>
+        <div class="stat-label">Tags na spec</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0</div>
+        <div class="stat-label">Dependências</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section style="text-align: center;">
+    <h2>Pronto pra usar?</h2>
+    <p class="section-desc" style="margin-bottom: 24px;">
+      O builder é single-file HTML. Abre no navegador. Zero instalação.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" href="builder/vcqb-builder.html">Abrir builder →</a>
+      <a class="btn btn-secondary" href="https://github.com/beta-test-Ronan/PCQB-prompt">Ver repositório</a>
+    </div>
+  </section>
+
+  <footer>
+    VCQB · <a href="https://github.com/beta-test-Ronan/PCQB-prompt">beta-test-Ronan</a> · MIT
+  </footer>
+
+</div>
+
+</body>
+</html>
